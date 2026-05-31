@@ -14,7 +14,7 @@ services:
     restart: unless-stopped
 
     networks:
-      - traefiknet
+      - proxy
 
     labels:
       - "traefik.enable=true"
@@ -44,5 +44,5 @@ services:
       - "traefik.http.services.apichat.loadbalancer.server.port=3000"
 
 networks:
-  traefiknet:
+  proxy:
     external: true
