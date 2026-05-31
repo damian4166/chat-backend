@@ -3,7 +3,7 @@ services:
     image: node:22-alpine
     working_dir: /app
     volumes:
-      - ./server.js:/app/server.js
+      - ./app/server.js:/app/server.js
 
     command: sh -c "npm install express cors socket.io --no-fund && node --watch server.js"
     environment:
@@ -37,7 +37,7 @@ services:
       - "traefik.http.routers.apichat.rule=Host(`api.vps.malejka.lowicz.pl`) || Host(`www.api.vps.malejka.lowicz.pl`)"
       - "traefik.http.routers.apichat.entrypoints=websecure"
       - "traefik.http.routers.apichat.tls=true"
-      - "traefik.http.routers.apichat.tls.certresolver=lehttp"
+      - "traefik.http.routers.apichat.tls.certresolver=myresolver"
       - "traefik.http.routers.apichat.middlewares=www-to-nonwww"
 
       # Ważne: Mówimy Traefikowi, że nasz serwer w kontenerze działa na porcie 3000
